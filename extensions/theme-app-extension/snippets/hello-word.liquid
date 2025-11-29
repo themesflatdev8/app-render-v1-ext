@@ -1,0 +1,20 @@
+{% assign blocks = shop.metafields.custom_blocks.home_sections.value %}
+
+<div class="app-block">
+  {% if blocks %}
+    {% for block_id in blocks %}
+      {% case block_id %}
+        {% when 'hero' %}
+          <div class="hero-banner">🔥 Hero Banner</div>
+        {% when 'products' %}
+          <div class="products-grid">🛍 Products Grid</div>
+        {% when 'collection' %}
+          <div class="collection-list">📂 Collection List</div>
+        {% else %}
+          <div>Unknown block: {{ block_id }}</div>
+      {% endcase %}
+    {% endfor %}
+  {% else %}
+    <div>No blocks added yet</div>
+  {% endif %}
+</div>

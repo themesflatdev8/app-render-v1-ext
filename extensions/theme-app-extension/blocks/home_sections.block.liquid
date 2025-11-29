@@ -1,0 +1,44 @@
+{% schema %}
+{
+  "name": "Home Sections Block",
+  "target": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Block Title",
+      "default": "🔥 Hero Banner"
+    }
+  ]
+}
+{% endschema %}
+
+<div class="app-home-sections">
+  {% assign blocks_metafield = shop.metafields.custom_blocks.home_sections %}
+
+  {% if blocks_metafield != blank %}
+    {% assign blocks = blocks_metafield.value | split: ',' %}
+
+    {% for block_id in blocks %}
+      {% case block_id %}
+        {% when 'hero' %}
+          <div class="hero-banner">🔥 Hero Banner</div>
+        {% when 'products' %}
+          <div class="products-grid">🛍 Products Grid</div>
+        {% when 'collection' %}
+          <div class="collection-list">📂 Collection List</div>
+        {% else %}
+          <div class="unknown-block">⚠️ Unknown Block: {{ block_id }}</div>
+      {% endcase %}
+    {% endfor %}
+  {% else %}
+    <div class="no-blocks">No sections added yet</div>
+  {% endif %}
+</div>
+
+<style>
+  .hero-banner { padding: 40px; background: #f5f5f5; text-align: center; font-size: 24px; }
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; padding: 16px; }
+  .collection-list { padding: 16px; background: #fafafa; }
+  .unknown-block { color: red; }
+</style>
